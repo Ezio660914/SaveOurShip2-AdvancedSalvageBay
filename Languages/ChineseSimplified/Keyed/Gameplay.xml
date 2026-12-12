@@ -7,7 +7,7 @@
     <SalvageDeconstructDisabled>无法进行回收：飞船对战中，或地图上存在敌对目标！</SalvageDeconstructDisabled>
     <ScoopDebrisCommand>收集 {0}</ScoopDebrisCommand>
     <ScoopDebrisCommandDesc>收集 {0} 中地面散落的物资</ScoopDebrisCommandDesc>
-    <SelectEverything>选择所有</SelectEverything>
+    <SaveOurShipPatch.SelectEverything>选择所有</SaveOurShipPatch.SelectEverything>
     <ConfirmRecycling>确认回收这些资源吗？剩余残骸将被移除，飞船残骸上的所有殖民者将被击杀。</ConfirmRecycling>
     <ConfirmScoop>确认收集所选的物资吗？</ConfirmScoop>
     <DropPodReceivedLabel>空投物资抵达</DropPodReceivedLabel>

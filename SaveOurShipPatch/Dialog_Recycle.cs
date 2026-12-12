@@ -13,6 +13,18 @@ namespace SaveOurShipPatch
     {
         protected readonly CompShipBaySalvageAdvanced parent_comp;
         protected Map PlayerMap { get { return parent_comp.mapComp.map; } }
+        protected IntVec3 DropPoint
+        {
+            get
+            {
+                Building target = CompShipBaySalvageAdvanced.drop_pod_target;
+                if (target != null && PlayerMap.thingGrid.ThingAt(target.Position, target.def) == target)
+                {
+                    return target.Position;
+                }
+                return DropCellFinder.TradeDropSpot(PlayerMap);
+            }
+        }
         protected readonly Map salvage_map;
         public static Dictionary<Map, float> map_recycle_rate = new Dictionary<Map, float>();
         protected int NumSalvageBays
@@ -68,7 +80,7 @@ namespace SaveOurShipPatch
         {
             get
             {
-                return this.PowerNet.CurrentStoredEnergy();
+                return this.PowerNet?.CurrentStoredEnergy() ?? 0f;
             }
         }
         protected static readonly List<Pair<float, Color>> ColorGrad = new List<Pair<float, Color>>
@@ -118,7 +130,7 @@ namespace SaveOurShipPatch
             {
                 return Color.red;
             }
-            if (lerpColor)
+            if (lerpColor && capacity > 0f)
             {
                 return GenUI.LerpColor(ColorGrad, usage / capacity);
             }
@@ -183,7 +195,7 @@ namespace SaveOurShipPatch
                 SoundDefOf.Tick_Low.PlayOneShotOnCamera();
                 CalculateAndRecacheTransferables();
             }
-            if (Widgets.ButtonText(new Rect(rect2.x - 20f - BottomButtonSize.x * 2, rect2.y, BottomButtonSize.x, BottomButtonSize.y), "SelectEverything".Translate()))
+            if (Widgets.ButtonText(new Rect(rect2.x - 20f - BottomButtonSize.x * 2, rect2.y, BottomButtonSize.x, BottomButtonSize.y), "SaveOurShipPatch.SelectEverything".Translate()))
             {
                 SoundDefOf.Tick_High.PlayOneShotOnCamera();
                 SetToLoadEverything();
@@ -205,11 +217,20 @@ namespace SaveOurShipPatch
         }
         protected void ConsumeEnergy()
         {
+            if (EnergyUsage == 0f)
+            {
+                return;
+            }
+
             //draw the same percentage from each cap: needed*current/currenttotal
             float current_stored_energy = CurrentStoredEnergy;
             Log.Message($"current stored energy: {current_stored_energy}");
             foreach (CompPowerBattery bat in this.PowerNet.batteryComps)
             {
+                if (bat.StunnedByEMP)
+                {
+                    continue;
+                }
                 float amount = Mathf.Min(EnergyUsage * bat.StoredEnergy / current_stored_energy, bat.StoredEnergy);
                 Log.Message($"total energy usage: {EnergyUsage}, each battery consume amount: {amount}");
                 bat.DrawPower(amount);
@@ -229,8 +250,7 @@ namespace SaveOurShipPatch
                 thing.stackCount = tr.CountToTransfer;
                 if (thing.stackCount > 0)
                 {
-                    var drop_point = CompShipBaySalvageAdvanced.drop_pod_target == null ? DropCellFinder.TradeDropSpot(PlayerMap) : CompShipBaySalvageAdvanced.drop_pod_target.Position;
-                    TradeUtility.SpawnDropPod(drop_point, PlayerMap, thing);
+                    TradeUtility.SpawnDropPod(DropPoint, PlayerMap, thing);
                     drop_pod_received_text += thing.def.label + ": " + thing.stackCount.ToString() + "\n";
                     thing_list.Add(thing);
                 }

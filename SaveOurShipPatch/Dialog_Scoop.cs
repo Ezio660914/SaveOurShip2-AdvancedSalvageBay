@@ -5,6 +5,9 @@ using System.Linq;
 using UnityEngine;
 using Verse;
 using Verse.Sound;
+#if NET472
+using ActiveTransporterInfo = RimWorld.ActiveDropPodInfo;
+#endif
 
 namespace SaveOurShipPatch
 {
@@ -42,9 +45,12 @@ namespace SaveOurShipPatch
         }
         protected override void SendTransferablesAndRemoveSalvages()
         {
-            ShipMapComp targetMapComp = salvage_map.GetComponent<ShipMapComp>();
             //send all resources to player's map using pod
-            var thing_owner = new ThingOwner<Thing>();
+            ActiveTransporterInfo activeDropPodInfo = new ActiveTransporterInfo
+            {
+                leaveSlag = false
+            };
+            var thing_owner = activeDropPodInfo.innerContainer;
             foreach (TransferableOneWay tr in transferables)
             {
                 TransferableUtility.Transfer(tr.things, tr.CountToTransfer, delegate (Thing splitPiece, IThingHolder originalHolder)
@@ -56,13 +62,7 @@ namespace SaveOurShipPatch
                     }
                 });
             }
-            ActiveTransporterInfo activeDropPodInfo = new ActiveTransporterInfo
-            {
-                innerContainer = thing_owner,
-                leaveSlag = false
-            };
-            var drop_point = CompShipBaySalvageAdvanced.drop_pod_target == null ? DropCellFinder.TradeDropSpot(PlayerMap) : CompShipBaySalvageAdvanced.drop_pod_target.Position;
-            DropPodUtility.MakeDropPodAt(drop_point, PlayerMap, activeDropPodInfo);
+            DropPodUtility.MakeDropPodAt(DropPoint, PlayerMap, activeDropPodInfo);
             if (thing_owner.Any)
             {
                 string drop_pod_received_text = "";
@@ -73,7 +73,7 @@ namespace SaveOurShipPatch
                 Find.LetterStack.ReceiveLetter(
                         "DropPodReceivedLabel".Translate(),
                         "DropPodReceivedText".Translate(drop_pod_received_text),
-                        LetterDefOf.PositiveEvent, thing_owner.InnerListForReading, null, null, null, null
+                        LetterDefOf.PositiveEvent, thing_owner.ToList(), null, null, null, null
                         );
             }
         }
@@ -136,7 +136,7 @@ namespace SaveOurShipPatch
                 SoundDefOf.Tick_Low.PlayOneShotOnCamera();
                 CalculateAndRecacheTransferables();
             }
-            if (Widgets.ButtonText(new Rect(rect2.x - 20f - BottomButtonSize.x * 2, rect2.y, BottomButtonSize.x, BottomButtonSize.y), "SelectEverything".Translate()))
+            if (Widgets.ButtonText(new Rect(rect2.x - 20f - BottomButtonSize.x * 2, rect2.y, BottomButtonSize.x, BottomButtonSize.y), "SaveOurShipPatch.SelectEverything".Translate()))
             {
                 SoundDefOf.Tick_High.PlayOneShotOnCamera();
                 SetToLoadEverything();

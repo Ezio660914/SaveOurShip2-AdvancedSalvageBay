@@ -7,7 +7,7 @@
     <SalvageDeconstructDisabled>Cannot recycle: In ship battle, or enemy pawns are present!</SalvageDeconstructDisabled>
     <ScoopDebrisCommand>Scoop From {0}</ScoopDebrisCommand>
     <ScoopDebrisCommandDesc>Scoop debris in map {0}</ScoopDebrisCommandDesc>
-    <SelectEverything>Select All</SelectEverything>
+    <SaveOurShipPatch.SelectEverything>Select All</SaveOurShipPatch.SelectEverything>
     <ConfirmRecycling>Confirm recycling? The remaining parts of the ship will be removed. All pawns onboard will be killed.</ConfirmRecycling>
     <ConfirmScoop>Confirm scooping selected debris?</ConfirmScoop>
     <DropPodReceivedLabel>Resources Received</DropPodReceivedLabel>

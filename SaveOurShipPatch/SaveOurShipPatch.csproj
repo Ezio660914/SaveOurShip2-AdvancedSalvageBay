@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net10.0;net48</TargetFrameworks>
+    <TargetFrameworks>net10.0;net48;net472</TargetFrameworks>
     <OutputType>Library</OutputType>
     <AssemblyName>SaveOurShipPatch</AssemblyName>
     <RootNamespace>SaveOurShipPatch</RootNamespace>
@@ -9,6 +9,13 @@
   </PropertyGroup>
 
   <Import Project="RimWorld.local.props" Condition="Exists('RimWorld.local.props')" />
+
+  <!-- 日常编译只改最终输出目录。SDK 仍按目标框架分开存放中间文件。 -->
+  <PropertyGroup Condition="'$(ArtifactsPath)' == '' and '$(OutputPath)' == ''">
+    <OutDir Condition="'$(TargetFramework)' == 'net10.0'">..\1.7\Assemblies\</OutDir>
+    <OutDir Condition="'$(TargetFramework)' == 'net48'">..\1.6\Assemblies\</OutDir>
+    <OutDir Condition="'$(TargetFramework)' == 'net472'">..\1.5\Assemblies\</OutDir>
+  </PropertyGroup>
 
   <!-- RimWorld 1.7。工坊目录由本机配置提供。 -->
   <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
@@ -19,13 +26,22 @@
     <Reference Include="Vehicles" HintPath="$(RimWorldWorkshopRoot)\3014915404\1.7\Assemblies\Vehicles.dll" Private="false" />
   </ItemGroup>
 
-  <!-- RimWorld 1.6。沿用 main 分支当前的引用。 -->
+  <!-- RimWorld 1.6。从依赖目录读取两个模组的程序集。 -->
   <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
     <PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.4633" ExcludeAssets="runtime" />
     <PackageReference Include="Lib.Harmony" Version="2.4.2" ExcludeAssets="runtime" />
-    <Reference Include="ShipsHaveInsides" HintPath="..\..\SaveOurShip2\1.6\Assemblies\ShipsHaveInsides.dll" Private="false" />
-    <Reference Include="SmashTools" HintPath="..\..\Vehicle-Framework\1.6\Assemblies\SmashTools.dll" Private="false" />
-    <Reference Include="Vehicles" HintPath="..\..\Vehicle-Framework\1.6\Assemblies\Vehicles.dll" Private="false" />
+    <Reference Include="ShipsHaveInsides" HintPath="..\..\SaveOurShipPatch-Dependencies\SaveOurShip2\1.6\Assemblies\ShipsHaveInsides.dll" Private="false" />
+    <Reference Include="SmashTools" HintPath="..\..\SaveOurShipPatch-Dependencies\Vehicle-Framework\1.6\Assemblies\SmashTools.dll" Private="false" />
+    <Reference Include="Vehicles" HintPath="..\..\SaveOurShipPatch-Dependencies\Vehicle-Framework\1.6\Assemblies\Vehicles.dll" Private="false" />
+  </ItemGroup>
+
+  <!-- RimWorld 1.5。从依赖目录读取两个模组的程序集。 -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.5.4104" ExcludeAssets="runtime" />
+    <PackageReference Include="Lib.Harmony" Version="2.3.3" ExcludeAssets="runtime" />
+    <Reference Include="ShipsHaveInsides" HintPath="..\..\SaveOurShipPatch-Dependencies\SaveOurShip2\1.5\Assemblies\ShipsHaveInsides.dll" Private="false" />
+    <Reference Include="SmashTools" HintPath="..\..\SaveOurShipPatch-Dependencies\Vehicle-Framework\1.5\Assemblies\SmashTools.dll" Private="false" />
+    <Reference Include="Vehicles" HintPath="..\..\SaveOurShipPatch-Dependencies\Vehicle-Framework\1.5\Assemblies\Vehicles.dll" Private="false" />
   </ItemGroup>
 
   <Target Name="CheckRimWorldWorkshopRoot" BeforeTargets="ResolveAssemblyReferences"
