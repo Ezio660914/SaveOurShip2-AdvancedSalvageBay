@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ModMetaData>
+    <name>Save Our Ship 2 Advanced Salvage Bay</name>
+    <author>Fang</author>
+    <packageId>Fang.SaveOurShip2AdvancedSalvageBay</packageId>
+    <description>No more manual deconstruction!\n\nFeatures: This mod adds an advanced salvage bay that directly converts ship wreckage into resources. By clicking the "recycle" button after ship battle, drop pods containing resources equivalent to the cost of all buildings on enemy ships will be sent to your ship. At the same time, the enemy ships are removed. \n\nWARNING: This is my first practice of making mod. Just for fun. Currently it is likely to break the balance of the game.\n\nSOS2高级回收港（Advanced Salvage Bay）：舰船战结束后飞船残骸一键转化为对应资源</description>
+    <supportedVersions>
+        <li>1.5</li>
+        <li>1.6</li>
+    </supportedVersions>
+    <modDependencies>
+		<li>
+			<packageId>kentington.saveourship2</packageId>
+            <displayName>Save Our Ship 2</displayName>
+            <steamWorkshopUrl>steam://url/CommunityFilePage/1909914131</steamWorkshopUrl>
+			<downloadUrl>https://github.com/KentHaeger/SaveOurShip2</downloadUrl>
+        </li>
+    </modDependencies>
+    <loadAfter>
+		<li>kentington.saveourship2</li>
+	</loadAfter>
+</ModMetaData>
+<!--
+When adding a preview photo
+
+Must be called Preview.png
+
+Should be
+640x360
+
+Must Not Be Larger then 1MB in size
+ -->

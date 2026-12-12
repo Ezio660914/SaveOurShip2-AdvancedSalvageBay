@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net48</TargetFrameworks>
+    <OutputType>Library</OutputType>
+    <AssemblyName>SaveOurShipPatch</AssemblyName>
+    <RootNamespace>SaveOurShipPatch</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+
+  <Import Project="RimWorld.local.props" Condition="Exists('RimWorld.local.props')" />
+
+  <!-- RimWorld 1.7。工坊目录由本机配置提供。 -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5028" ExcludeAssets="runtime" />
+    <Reference Include="0Harmony" HintPath="$(RimWorldWorkshopRoot)\2009463077\1.7\Assemblies\0Harmony.dll" Private="false" />
+    <Reference Include="ShipsHaveInsides" HintPath="$(RimWorldWorkshopRoot)\1909914131\1.7\Assemblies\ShipsHaveInsides.dll" Private="false" />
+    <Reference Include="SmashTools" HintPath="$(RimWorldWorkshopRoot)\3014915404\1.7\Assemblies\SmashTools.dll" Private="false" />
+    <Reference Include="Vehicles" HintPath="$(RimWorldWorkshopRoot)\3014915404\1.7\Assemblies\Vehicles.dll" Private="false" />
+  </ItemGroup>
+
+  <!-- RimWorld 1.6。沿用 main 分支当前的引用。 -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.4633" ExcludeAssets="runtime" />
+    <PackageReference Include="Lib.Harmony" Version="2.4.2" ExcludeAssets="runtime" />
+    <Reference Include="ShipsHaveInsides" HintPath="..\..\SaveOurShip2\1.6\Assemblies\ShipsHaveInsides.dll" Private="false" />
+    <Reference Include="SmashTools" HintPath="..\..\Vehicle-Framework\1.6\Assemblies\SmashTools.dll" Private="false" />
+    <Reference Include="Vehicles" HintPath="..\..\Vehicle-Framework\1.6\Assemblies\Vehicles.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="CheckRimWorldWorkshopRoot" BeforeTargets="ResolveAssemblyReferences"
+          Condition="'$(TargetFramework)' == 'net10.0'">
+    <Error Condition="'$(RimWorldWorkshopRoot)' == '' Or !Exists('$(RimWorldWorkshopRoot)')"
+           Text="请在项目目录的 RimWorld.local.props 中设置 RimWorldWorkshopRoot。该目录应指向工坊的 content\294100 文件夹。" />
+  </Target>
+</Project>
